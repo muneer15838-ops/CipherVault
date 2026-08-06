@@ -1,0 +1,7 @@
+node_modules/
+database/users.json
+database/history.json
+uploads/*
+!uploads/.gitkeep
+.env
+*.log

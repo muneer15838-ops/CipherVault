@@ -1,0 +1,22 @@
+{
+  "name": "ciphervault",
+  "version": "1.0.0",
+  "description": "CipherVault - Caesar Cipher Security Suite. A premium cybersecurity-themed web app demonstrating Caesar cipher encryption, decryption, brute-force attacks, and file encryption.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "keywords": ["caesar-cipher", "cybersecurity", "encryption", "express", "education"],
+  "author": "CipherVault Team",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.19.2",
+    "express-session": "^1.18.0",
+    "bcryptjs": "^2.4.3",
+    "multer": "^1.4.5-lts.1"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

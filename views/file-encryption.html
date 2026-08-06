@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>File Encryption — CipherVault</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css" />
+<link rel="icon" href="data:,">
+<style>
+  #drop-zone {
+    border: 2px dashed var(--glass-border);
+    border-radius: var(--radius);
+    padding: 40px 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background 0.2s ease;
+  }
+  #drop-zone:hover, #drop-zone.drag-active { border-color: var(--accent); background: rgba(0,255,157,0.04); }
+</style>
+</head>
+<body>
+
+<div id="loading-screen">
+  <div class="text-center">
+    <div class="loader-mark">CIPHERVAULT</div>
+    <div class="loader-bar"><span></span></div>
+  </div>
+</div>
+
+<canvas id="particle-canvas"></canvas>
+
+<div class="page-wrap">
+
+  <nav class="navbar">
+    <a href="/" class="brand">
+      <span class="brand-mark">CV</span>
+      <span class="brand-text">Cipher<span class="vault">Vault</span></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="/">Home</a></li>
+      <li><a href="/encrypt">Encrypt</a></li>
+      <li><a href="/decrypt">Decrypt</a></li>
+      <li><a href="/bruteforce">Brute Force</a></li>
+      <li><a href="/file-encryption">File Encryption</a></li>
+      <li id="guest-links" class="hidden"><a href="/login">Log In</a></li>
+    </ul>
+    <div class="flex gap-12" style="align-items:center;">
+      <div id="user-chip" class="user-chip hidden">
+        <button class="user-chip-btn">
+          <span class="user-avatar">?</span>
+          <span class="user-name">User</span>
+        </button>
+        <div class="dropdown">
+          <a href="/history">History</a>
+          <a href="/profile">Profile</a>
+          <button data-logout class="danger">Logout</button>
+        </div>
+      </div>
+      <button class="nav-toggle" aria-label="Toggle navigation">☰</button>
+    </div>
+  </nav>
+
+  <main class="main-content">
+    <div class="container" style="max-width: 860px;">
+
+      <div class="eyebrow">File Operation</div>
+      <h1 class="page-title">📁 Secure File Encryption</h1>
+      <p class="page-sub">Upload a .txt file (up to 2MB) to encrypt or decrypt its contents.</p>
+
+      <div class="glass-card card">
+        <div id="drop-zone">
+          <div style="font-size:1.8rem;">📄</div>
+          <p class="mt-8"><strong style="color:var(--text);">Click to upload</strong> or drag and drop a .txt file</p>
+          <p class="text-faint mt-8" style="font-size:0.8rem;">Max size: 2MB</p>
+          <input type="file" id="file-input" accept=".txt" class="hidden" />
+        </div>
+
+        <div id="file-meta" class="mt-16 flex gap-12 hidden" style="align-items:center;"></div>
+
+        <div class="mt-16">
+          <label class="mb-8" style="display:block; font-size:0.82rem; color:var(--text-dim);">File Preview (first 500 characters)</label>
+          <div id="file-preview" class="output-box hidden" style="color: var(--text-dim);"></div>
+        </div>
+
+        <div class="field mt-16">
+          <label>Shift Amount</label>
+          <div class="slider-row">
+            <input type="range" id="shift-slider" min="1" max="25" value="3" />
+            <span class="shift-badge"><span id="shift-value">3</span></span>
+          </div>
+        </div>
+
+        <div class="flex gap-12" style="flex-wrap: wrap;">
+          <button id="encrypt-file-btn" class="btn btn-primary" disabled>🔒 Encrypt File</button>
+          <button id="decrypt-file-btn" class="btn btn-outline" disabled>🔓 Decrypt File</button>
+          <button id="download-file-btn" class="btn btn-ghost" disabled>⬇ Download Result</button>
+        </div>
+
+        <hr class="divider" />
+
+        <label class="mb-8" style="display:block; font-size:0.82rem; color:var(--text-dim);">Processed Output</label>
+        <div id="file-result" class="output-box hidden"></div>
+        <div id="exec-time" class="exec-time"></div>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<script src="/js/particles.js"></script>
+<script src="/js/main.js"></script>
+<script src="/js/fileEncrypt.js"></script>
+</body>
+</html>

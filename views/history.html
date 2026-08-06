@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>History — CipherVault</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css" />
+<link rel="icon" href="data:,">
+<style>
+  .history-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+  .history-table th, .history-table td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--glass-border); }
+  .history-table th { color: var(--text-dim); font-weight: 600; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.5px; }
+  .history-table .mono { font-family: var(--font-display); color: var(--text-dim); }
+  .table-scroll { overflow-x: auto; }
+</style>
+</head>
+<body data-requires-auth="true">
+
+<div id="loading-screen">
+  <div class="text-center">
+    <div class="loader-mark">CIPHERVAULT</div>
+    <div class="loader-bar"><span></span></div>
+  </div>
+</div>
+
+<canvas id="particle-canvas"></canvas>
+
+<div class="page-wrap">
+
+  <nav class="navbar">
+    <a href="/" class="brand">
+      <span class="brand-mark">CV</span>
+      <span class="brand-text">Cipher<span class="vault">Vault</span></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="/">Home</a></li>
+      <li><a href="/encrypt">Encrypt</a></li>
+      <li><a href="/decrypt">Decrypt</a></li>
+      <li><a href="/bruteforce">Brute Force</a></li>
+      <li><a href="/file-encryption">File Encryption</a></li>
+      <li id="guest-links" class="hidden"><a href="/login">Log In</a></li>
+    </ul>
+    <div class="flex gap-12" style="align-items:center;">
+      <div id="user-chip" class="user-chip hidden">
+        <button class="user-chip-btn">
+          <span class="user-avatar">?</span>
+          <span class="user-name">User</span>
+        </button>
+        <div class="dropdown">
+          <a href="/history">History</a>
+          <a href="/profile">Profile</a>
+          <button data-logout class="danger">Logout</button>
+        </div>
+      </div>
+      <button class="nav-toggle" aria-label="Toggle navigation">☰</button>
+    </div>
+  </nav>
+
+  <main class="main-content">
+    <div class="container">
+
+      <div class="eyebrow">Your Activity</div>
+      <h1 class="page-title">🕓 Encryption History</h1>
+      <p class="page-sub">Original and encrypted text are masked for privacy. Search, filter, or export as CSV.</p>
+
+      <div class="glass-card card">
+        <div class="flex-between mb-16" style="flex-wrap: wrap; gap: 12px;">
+          <div class="flex gap-12" style="flex-wrap: wrap;">
+            <input type="text" id="history-search" placeholder="Search history…" style="min-width:220px; padding:10px 14px; background:rgba(255,255,255,0.03); border:1px solid var(--glass-border); border-radius:8px; color:var(--text);" />
+            <select id="history-filter" style="padding:10px 14px; background:rgba(255,255,255,0.03); border:1px solid var(--glass-border); border-radius:8px; color:var(--text);">
+              <option value="all">All Operations</option>
+              <option value="Encrypt">Encrypt</option>
+              <option value="Decrypt">Decrypt</option>
+              <option value="Brute Force">Brute Force</option>
+              <option value="File Encrypt">File Encrypt</option>
+              <option value="File Decrypt">File Decrypt</option>
+            </select>
+          </div>
+          <div class="flex gap-12">
+            <button id="export-csv-btn" class="btn btn-outline btn-sm">⬇ Export CSV</button>
+            <button id="delete-all-btn" class="btn btn-danger btn-sm">🗑 Delete All</button>
+          </div>
+        </div>
+
+        <div class="table-scroll">
+          <table class="history-table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Operation</th>
+                <th>Shift</th>
+                <th>Original</th>
+                <th>Result</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="history-body"></tbody>
+          </table>
+        </div>
+
+        <div id="history-empty" class="text-center text-faint" style="padding: 40px 0;">
+          No history yet — run an encrypt, decrypt, or brute-force attack to see it here.
+        </div>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<script src="/js/particles.js"></script>
+<script src="/js/main.js"></script>
+<script src="/js/history.js"></script>
+</body>
+</html>
